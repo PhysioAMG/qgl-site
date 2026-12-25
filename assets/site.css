@@ -26,7 +26,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto;scroll-padding-top:8px}
+html.js{scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
@@ -48,7 +49,7 @@ body.clean .todo::before{display:none}
 body.clean .rnote{display:none}
 
 /* en-tête */
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-head{position:relative;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:24px;padding-block:10px}
 .brand{display:block;flex:none;line-height:0}
 .brand img{height:54px;width:auto}
@@ -59,7 +60,7 @@ body.clean .rnote{display:none}
 .nav a.cta{background:var(--blue);color:#fff;margin-left:8px;font-weight:500}
 .nav a.cta:hover{background:var(--blue-deep);color:#fff}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:500 13px var(--text);color:var(--ink);cursor:pointer}
-@media (max-width:1100px){
+@media (max-width:1139px){
   .burger{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));gap:2px}
   .nav.open{display:flex}
@@ -119,7 +120,7 @@ ul.list li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;hei
 .section.tint{background:var(--wash);border-block:1px solid var(--line)}
 .section h2:first-child,.section .eyebrow+h2{margin-top:0}
 .feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.feel a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.feel a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .2s}
 .feel a:hover{border-color:var(--blue)}
 .feel .q{font-family:var(--display);font-size:21px;color:var(--blue);display:block;margin-bottom:6px}
 .feel .a{font-size:14px;color:var(--muted)}
@@ -174,7 +175,6 @@ aside.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);display
 @media (max-width:520px){.test{grid-template-columns:1fr;gap:6px}.test .tag{justify-self:start}}
 
 .callout{border-left:3px solid var(--blue);background:var(--wash);padding:16px 20px;border-radius:0 8px 8px 0;margin:22px 0}
-.callout.warn{border-color:var(--green)}
 .callout p:last-child{margin:0}
 
 .cv{list-style:none;padding:0;margin:8px 0 20px}
@@ -194,7 +194,7 @@ dl.legal dd{margin:4px 0 0;color:var(--ink)}
 
 /* pied */
 .site-foot{background:var(--ink);color:#c9d1e0;font-size:14px;line-height:1.7}
-.site-foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-block:52px 28px}
+.site-foot .wrap{display:grid;grid-template-columns:1fr 2.6fr;gap:40px;padding-block:52px 28px}
 .site-foot h2,.site-foot h5{font-family:var(--display);font-weight:400;font-size:17px;color:#fff;margin:0 0 10px}
 .site-foot a{color:#c9d1e0;text-decoration:none}
 .site-foot a:hover{color:#fff;text-decoration:underline}
@@ -232,8 +232,8 @@ table.tarifs{border-collapse:collapse;width:100%;min-width:620px;font-size:14px;
 .tarifs th small{display:block;font-weight:300;font-size:11.5px;opacity:.85}
 .tarifs th.tot{background:var(--green-ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--blue-deep);color:#fff;padding:10px 16px;border-radius:6px}
-.skip:focus{top:12px;color:#fff}
+.skip{position:absolute;left:12px;bottom:100%;z-index:100;background:var(--blue-deep);color:#fff;padding:10px 16px;border-radius:6px}
+.skip:focus{top:12px;bottom:auto;color:#fff}
 main:focus{outline:none}
 .tarifs td,.tarifs tbody th{padding:12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .tarifs td:first-child,.tarifs tbody th{text-align:left;font-weight:400;white-space:normal;border-top:1px solid var(--line)}
@@ -285,4 +285,99 @@ a.post{transition:border-color .2s ease,background-color .2s ease}
 }
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.reveal{opacity:1!important}}
 @media print{.reveal{opacity:1!important}}
-h2[id],h3[id]{scroll-margin-top:96px}
+h2[id],h3[id],.cible,.pied-nav{scroll-margin-top:12px}
+
+/* ── Lot U1 : repères dans les pages. Aucune animation, aucun déplacement. ── */
+/* ancres et focus arrivent sous l'en-tête fixé ; le script ajuste la marge à sa hauteur réelle */
+/* un mot trop long pour la largeur disponible se coupe au lieu de dépasser (texte agrandi, écran étroit) */
+h1,h2,h3,.lede,.start a,.feel a,.toc a,.nap{overflow-wrap:anywhere}
+main p,main li,main dd,main dt,main figcaption,main .eyebrow,.crumbs,.site-foot p,.site-foot span,.site-foot li{overflow-wrap:anywhere}
+.crumbs{white-space:normal}
+@media (max-width:640px){.triad{grid-template-columns:minmax(0,1fr)}}
+.triad b,.triad i{overflow-wrap:anywhere}
+
+/* en-tête : même aspect. « Menu » est un lien de secours tant que le script ne l'a pas remplacé par le bouton */
+a.burger{text-decoration:none}
+.nav a[aria-current="true"]{color:var(--blue);font-weight:500}
+/* texte agrandi sur ordinateur : la barre passe sur deux lignes au lieu de dépasser */
+@media (min-width:1140px){.nav{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}}
+/* l'en-tête n'est fixé que si le script s'exécute (classe « js » posée dans l'en-tête du document) : sans JavaScript, il défile avec la page
+   et ne peut pas recouvrir une section. Fenêtre basse ou en-tête passé sur plusieurs lignes (texte agrandi) : il défile aussi avec la page. */
+html.js .site-head{position:sticky}
+@media (max-height:480px){html.js .site-head{position:relative}html.js{scroll-padding-top:8px}}
+html.js.tete-libre .site-head{position:relative}
+/* menu du téléphone : les libellés passent à la ligne au lieu de dépasser ; le panneau défile s'il est plus haut que l'écran (hauteur posée par le script) */
+@media (max-width:1139px){.nav{overflow-y:auto;overscroll-behavior:contain}.nav a{white-space:normal;overflow-wrap:anywhere}}
+
+/* sommaire « Sur cette page » */
+.toc{border:1px solid var(--line);border-radius:12px;padding:16px 20px 10px;margin:24px 0 8px;background:var(--bg)}
+.toc-t{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-deep);margin:0 0 4px}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.toc li{break-inside:avoid;border-bottom:1px solid var(--line);margin:0}
+.toc a{display:flex;align-items:center;min-height:44px;padding:6px 0;text-decoration:none;font-size:15px;line-height:1.35}
+.toc a:hover{text-decoration:underline}
+@media (max-width:700px){.toc ol{columns:1}.toc li:last-child{border-bottom:0}}
+.toc.aussi{margin-top:16px;border-style:dashed}
+
+/* entrées « par où commencer » (page Rééducation vestibulaire) */
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.start a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.start a:hover{border-color:var(--blue)}
+.start .q{font-family:var(--display);font-size:20px;line-height:1.25;color:var(--blue);display:block;margin-bottom:4px}
+.start .a{font-size:14px;color:var(--muted);line-height:1.45;display:block}
+.start.orient{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+@media (max-width:760px){.start.orient{grid-template-columns:1fr}}
+@media (max-width:520px){.start{grid-template-columns:1fr;gap:10px}.start a{padding:13px 16px}}
+
+/* style réservé à l'urgence */
+.urg,.callout.warn{border:1px solid #e4b9b5;border-left:4px solid #b3261e;border-radius:0 8px 8px 0;background:#fdf3f2;color:#3d1512}
+.article h1+.urg{margin-top:4px}
+.urg-suite+.lede,.urg-suite+.callout{margin-top:14px}
+.urg{margin:22px 0 0;padding:12px 16px 10px;font-size:15.5px;line-height:1.5}
+.urg .urg-t{font:500 18px/1.3 var(--text);letter-spacing:0;color:#7a1a14;margin:0;text-wrap:balance}
+.urg .urg-k{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1px}
+/* numéros d'urgence : de vrais boutons dans le texte, d'au moins 44 pixels de côté. Rien d'invisible ne dépasse : seul le bouton lance l'appel */
+.urg .urg-t a,.callout.warn a[href^="tel:"]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;margin:2px 1px;padding:2px 8px;border:1px solid #b3261e;border-radius:8px;background:#fff;color:#7a1a14;font-weight:600;line-height:1.4;text-decoration:none;vertical-align:middle}
+.urg .urg-t a:hover,.callout.warn a[href^="tel:"]:hover{text-decoration:underline}
+.urg .urg-cas{margin:2px 0 0;color:#3d1512}
+.urg ul{margin:4px 0 0;padding-left:20px}
+.urg li{margin:0 0 4px}
+.urg-suite{margin:8px 0 0;font-size:15px}
+.urg-suite a{display:inline-flex;align-items:center;min-height:44px;color:#7a1a14;font-weight:500}
+.callout.warn strong,.callout.warn h3{color:#7a1a14}
+/* page « Vertiges après un traumatisme crânien » : la consigne est juste sous le titre, son intitulé dans l'encadré */
+.article h1+.callout.warn{margin-top:4px}
+.callout.warn h2{font:500 18px/1.3 var(--text);letter-spacing:0;color:#7a1a14;margin:0 0 4px}
+.callout.warn+p+.lede{margin-top:14px}
+.callout.warn a{color:#7a1a14;font-weight:500}
+.callout.warn ul.list li::before{background:#7a1a14}
+.urg :focus-visible,.urg-suite :focus-visible,.callout.warn :focus-visible,.plan-urg :focus-visible{outline-color:#7a1a14}
+
+/* pied de page : identité, puis toutes les rubriques (c'est aussi le menu de secours sans JavaScript) */
+.pied-urg{margin:0 0 14px}
+.pied-urg a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid rgba(255,255,255,.35);border-left:4px solid #ffb4ab;border-radius:0 8px 8px 0;color:#fff;font-weight:500}
+.pied-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+.pied-nav li{margin:0}
+.pied-nav li a,.pied-haut a{display:inline-flex;align-items:center;min-height:28px}
+.pied-nav a[aria-current="page"]{color:#fff;font-weight:500}
+.pied-haut{margin:14px 0 0}
+@media (max-width:1139px){
+  .site-foot .wrap{grid-template-columns:1fr}
+  .pied-nav li a,.pied-haut a{min-height:44px}
+}
+@media (max-width:760px){.pied-cols{grid-template-columns:1fr;gap:18px}}
+
+/* page « Plan du site » */
+.plan-site ul{margin:0 0 6px;padding-left:20px}
+.plan-site li{margin:0}
+.plan-site li a{display:inline-flex;align-items:center;min-height:32px}
+.plan-urg a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid #e4b9b5;border-left:4px solid #b3261e;border-radius:0 8px 8px 0;background:#fdf3f2;color:#7a1a14;font-weight:500;text-decoration:none}
+@media (max-width:1139px){.plan-site li a{min-height:44px}}
+
+/* arrivée depuis une carte de l'accueil : la sensation choisie est signalée, sans mouvement */
+.triad>.cible:target{box-shadow:inset 4px 0 0 var(--blue);background:var(--wash)}
+.s-vertige,.s-instabilite,.s-etourdissement{position:relative}
+.triad:has(#vertige:target)~.s-vertige::before,.triad:has(#instabilite:target)~.s-instabilite::before,.triad:has(#etourdissement:target)~.s-etourdissement::before{content:"";position:absolute;left:-11px;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--blue)}
+
+/* texte agrandi : les cartes passent sur une colonne dès que la place manque, au lieu de couper les mots */
+@media (min-width:761px){.feel{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}.start.orient{grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}}
